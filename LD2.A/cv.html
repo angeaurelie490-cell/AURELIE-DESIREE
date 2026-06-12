@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV — Lontsi Diffo Aurélie Désirée</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:       #c4715a;
+    --rose-light: #f0e0d8;
+    --rose-dim:   rgba(196,113,90,0.10);
+    --rose-glow:  rgba(196,113,90,0.20);
+    --blush:      #e8c4b4;
+    --sand:       #f5ede6;
+    --dark:       #1e1814;
+    --ink:        #3d2e26;
+    --warm-gray:  #7a6860;
+    --light-line: #e8ddd8;
+    --bg:         #faf6f3;
+    --card-bg:    #ffffff;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 2rem 4rem;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: end;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--light-line);
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -2rem; right: -2rem; bottom: 0;
+    background: linear-gradient(135deg, rgba(196,113,90,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .initials-badge {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--blush));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    margin-bottom: 4px;
+  }
+  .name-block { display: flex; align-items: center; gap: 1.2rem; }
+  .name-text {}
+  .surname {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 4px;
+  }
+  .firstname {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+  .firstname em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .tagline {
+    font-size: 12px;
+    color: var(--warm-gray);
+    letter-spacing: 0.5px;
+    margin-top: 6px;
+  }
+  .contact-col {
+    text-align: right;
+  }
+  .contact-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--warm-gray);
+    line-height: 1.9;
+  }
+  .contact-item span {
+    color: var(--rose);
+    margin-right: 6px;
+  }
+  .contact-item a { color: var(--warm-gray); text-decoration: none; }
+  .contact-item a:hover { color: var(--rose); }
+
+  /* ── BODY LAYOUT ── */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  /* ── SECTION TITLE ── */
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--light-line);
+  }
+
+  /* ── SECTION BLOCK ── */
+  .sec { margin-bottom: 2rem; }
+  .sec:last-child { margin-bottom: 0; }
+
+  /* ── PROFIL ── */
+  .profil-text {
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .profil-text strong { color: var(--rose); font-weight: 500; }
+
+  /* ── EXPÉRIENCES ── */
+  .exp-item {
+    padding: 12px 0 12px 16px;
+    border-left: 2px solid var(--rose-light);
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 16px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--rose);
+    border: 2px solid var(--bg);
+  }
+  .exp-item:last-child { margin-bottom: 0; }
+  .exp-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 5px;
+  }
+  .exp-bullet {
+    font-size: 12.5px;
+    color: var(--warm-gray);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 3px;
+    line-height: 1.5;
+  }
+  .exp-bullet::before {
+    content: '—';
+    color: var(--rose);
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── FORMATION ── */
+  .edu-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--light-line);
+  }
+  .edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .edu-dot {
+    width: 34px; height: 34px; min-width: 34px;
+    border-radius: 50%;
+    background: var(--rose-dim);
+    border: 1px solid var(--rose-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .edu-title-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dark);
+    line-height: 1.3;
+  }
+  .edu-sub-text {
+    font-size: 11px;
+    color: var(--warm-gray);
+    font-family: 'DM Mono', monospace;
+    margin-top: 2px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {}
+
+  /* ── COMPÉTENCES ── */
+  .skill-list { display: flex; flex-direction: column; gap: 7px; }
+  .skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--ink);
+    padding: 6px 10px;
+    background: var(--rose-dim);
+    border-radius: 3px;
+    border-left: 2px solid var(--rose);
+  }
+  .skill-item.soft { border-left-color: var(--blush); background: rgba(232,196,180,0.12); }
+
+  /* ── LANGUES ── */
+  .lang-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--light-line);
+  }
+  .lang-item:last-child { border-bottom: none; }
+  .lang-name { font-size: 13px; font-weight: 500; color: var(--dark); }
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--rose);
+    background: var(--rose-dim);
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+
+  /* ── INTÉRÊTS ── */
+  .interest-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+  .interest-chip {
+    font-size: 11.5px;
+    padding: 5px 12px;
+    border: 1px solid var(--light-line);
+    color: var(--warm-gray);
+    border-radius: 20px;
+    background: #fff;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .interest-chip:hover {
+    border-color: var(--rose);
+    color: var(--rose);
+    background: var(--rose-dim);
+  }
+
+  /* ── INFO CARD ── */
+  .info-card {
+    background: var(--sand);
+    border: 1px solid var(--light-line);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .info-icon { font-size: 20px; flex-shrink: 0; }
+  .info-text { font-size: 12px; color: var(--warm-gray); }
+  .info-text strong { display: block; color: var(--dark); font-size: 13px; margin-bottom: 2px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--light-line);
+    margin: 1.5rem 0;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── HEADER ── -->
+  <div class="header">
+    <div class="name-block">
+      <div class="initials-badge">AD</div>
+      <div class="name-text">
+        <div class="surname">Lontsi Diffo</div>
+        <div class="firstname">Aurélie <em>Désirée</em></div>
+        <div class="tagline">Étudiante en Génie Informatique · 21 ans · Douala</div>
+      </div>
+    </div>
+    <div class="contact-col">
+      <div class="contact-item"><span>☎</span>651 28 88 00</div>
+      <div class="contact-item"><span>✉</span><a href="mailto:angeaurelie490@gmail.com">angeaurelie490@gmail.com</a></div>
+      <div class="contact-item"><span>📍</span>Douala, Cameroun</div>
+    </div>
+  </div>
+
+  <!-- ── BODY ── -->
+  <div class="body-grid">
+
+    <!-- COL PRINCIPALE -->
+    <div class="main-col">
+
+      <!-- PROFIL -->
+      <div class="sec">
+        <div class="sec-title">Profil</div>
+        <p class="profil-text">
+          Jeune étudiante de <strong>21 ans</strong> en Génie Informatique, motivée, dynamique
+          et dotée d'un bon <strong>sens du relationnel</strong>. Capable de travailler en équipe,
+          d'apprendre rapidement et de s'adapter à différents environnements professionnels.
+          À la recherche d'une opportunité pour développer ses compétences et acquérir une
+          <strong>expérience professionnelle enrichissante</strong>.
+        </p>
+      </div>
+
+      <!-- FORMATION -->
+      <div class="sec">
+        <div class="sec-title">Formation</div>
+        <div class="edu-item">
+          <div class="edu-dot">🎓</div>
+          <div>
+            <div class="edu-title-text">BAC +1 — Génie Informatique</div>
+            <div class="edu-sub-text">EN COURS · IUT Douala</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-dot">📋</div>
+          <div>
+            <div class="edu-title-text">Baccalauréat</div>
+            <div class="edu-sub-text">Diplôme obtenu</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPÉRIENCES -->
+      <div class="sec">
+        <div class="sec-title">Expériences</div>
+
+        <div class="exp-item">
+          <div class="exp-title">Formation en coiffure féminine</div>
+          <div class="exp-bullet">Apprentissage des techniques de coiffure et accueil clientèle.</div>
+          <div class="exp-bullet">Développement du sens du service et de la communication.</div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-title">Employée en restauration</div>
+          <div class="exp-bullet">Accueil et assistance des clients.</div>
+          <div class="exp-bullet">Participation aux activités quotidiennes du restaurant.</div>
+          <div class="exp-bullet">Travail en équipe et respect des consignes.</div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-title">Networkeuse</div>
+          <div class="exp-bullet">Promotion de produits et services.</div>
+          <div class="exp-bullet">Développement d'un réseau de contacts.</div>
+          <div class="exp-bullet">Communication et prospection client.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- INFO VILLE -->
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div class="info-text">
+          <strong>Douala, Cameroun</strong>
+          Disponible pour toute opportunité locale
+        </div>
+      </div>
+
+      <!-- COMPÉTENCES -->
+      <div class="sec">
+        <div class="sec-title">Compétences</div>
+        <div class="skill-list">
+          <div class="skill-item">Vente & relation client</div>
+          <div class="skill-item">Communication</div>
+          <div class="skill-item soft">Travail en équipe</div>
+          <div class="skill-item soft">Organisation</div>
+          <div class="skill-item soft">Adaptabilité</div>
+          <div class="skill-item">Bases en informatique</div>
+          <div class="skill-item">Réseaux sociaux</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- LANGUES -->
+      <div class="sec">
+        <div class="sec-title">Langues</div>
+        <div class="lang-item">
+          <span class="lang-name">Français</span>
+          <span class="lang-level">COURANT</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- INTÉRÊTS -->
+      <div class="sec">
+        <div class="sec-title">Intérêts</div>
+        <div class="interest-wrap">
+          <span class="interest-chip">💻 Informatique</span>
+          <span class="interest-chip">📱 Réseaux sociaux</span>
+          <span class="interest-chip">🌱 Développement personnel</span>
+          <span class="interest-chip">🛍 Commerce & vente</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
